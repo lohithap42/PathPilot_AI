@@ -1,0 +1,6 @@
+{
+  "name": "PathPilot AI",
+  "description": "Personal career companion for college engineering students with AI career discovery, skill gap analysis, personalized learning roadmaps, project builder, and opportunity tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

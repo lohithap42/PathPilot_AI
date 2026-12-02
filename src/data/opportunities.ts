@@ -1,0 +1,163 @@
+import type { Opportunity, StudentProfile, WeeklyGoal } from '../types';
+
+export const SAMPLE_FIRST_YEAR_PROFILE: StudentProfile = {
+  name: 'Aarav Sharma',
+  educationLevel: 'Undergraduate (Bachelor)',
+  degree: 'B.Tech',
+  branch: 'Computer Science & Engineering',
+  year: '1st Year',
+  interests: ['Web Development', 'Applied AI', 'Developer Tools'],
+  skills: ['C Programming', 'Python', 'HTML', 'CSS', 'Git'],
+  careerGoal: 'Land a sophomore software engineering internship and build practical AI-powered web projects',
+  updatedAt: '2026-12-02T05:45:00.000Z',
+};
+
+export const INITIAL_WEEKLY_GOALS: WeeklyGoal[] = [
+  {
+    id: 'goal-1',
+    title: 'Complete 3 problem-solving exercises in Python or C',
+    targetHours: 3,
+    completed: false,
+    createdAt: '2026-12-02T05:45:00.000Z',
+  },
+  {
+    id: 'goal-2',
+    title: 'Push 1 mini-project commit with a clean README to GitHub',
+    targetHours: 2,
+    completed: false,
+    createdAt: '2026-12-02T05:45:00.000Z',
+  },
+  {
+    id: 'goal-3',
+    title: 'Review skill gap checklist and bookmark 2 student opportunities',
+    targetHours: 1,
+    completed: false,
+    createdAt: '2026-12-02T05:45:00.000Z',
+  },
+];
+
+export const SEED_OPPORTUNITIES: Opportunity[] = [
+  {
+    id: 'opp-gsoc',
+    title: 'Google Summer of Code (GSoC)',
+    organization: 'Google Open Source',
+    category: 'Internship',
+    verification: 'verified',
+    verificationNote: 'Verified Official Program · Check summerofcode.withgoogle.com for current cohort dates',
+    deadlineLabel: 'Annual Spring Cohort',
+    eligibility: 'University students & open-source beginners (18+)',
+    description:
+      'Global mentorship program connecting college students with open-source organizations for a 12-week coding project.',
+    url: 'https://summerofcode.withgoogle.com/',
+    tags: ['Open Source', 'Mentorship', 'Global'],
+  },
+  {
+    id: 'opp-mlh',
+    title: 'Major League Hacking (MLH) Global Hack Weeks',
+    organization: 'Major League Hacking',
+    category: 'Hackathon',
+    verification: 'verified',
+    verificationNote: 'Verified Official Program · Recurring monthly beginner-friendly hackathons at mlh.io',
+    deadlineLabel: 'Monthly Cohorts',
+    eligibility: 'High school & university students worldwide',
+    description:
+      'Beginner-friendly week-long hacking events and weekend hackathons with workshops, team matching, and project showcases.',
+    url: 'https://mlh.io/seasons/2026/events',
+    tags: ['Beginner Friendly', 'Global', 'Workshops'],
+  },
+  {
+    id: 'opp-github-pack',
+    title: 'GitHub Student Developer Pack',
+    organization: 'GitHub Education',
+    category: 'Certification',
+    verification: 'verified',
+    verificationNote: 'Verified Official Program · Free developer tools & cloud credits via education.github.com',
+    deadlineLabel: 'Rolling (Student Email)',
+    eligibility: 'Verified enrolled students aged 13+',
+    description:
+      'Free access to developer tools, cloud hosting credits, domain names, and learning platforms for building real projects.',
+    url: 'https://education.github.com/pack',
+    tags: ['Cloud Credits', 'Dev Tools', 'Free'],
+  },
+  {
+    id: 'opp-aws-ccp',
+    title: 'AWS Cloud Practitioner Essentials & Educate',
+    organization: 'Amazon Web Services',
+    category: 'Certification',
+    verification: 'verified',
+    verificationNote: 'Verified Official Program · Free foundational cloud coursework at aws.amazon.com/education/awseducate',
+    deadlineLabel: 'Self-Paced / Rolling',
+    eligibility: 'Students & early-career builders',
+    description:
+      'Foundational cloud computing curriculum covering compute, storage, networking, and security for entry-level engineering roles.',
+    url: 'https://aws.amazon.com/education/awseducate/',
+    tags: ['Cloud', 'Foundations', 'Self-Paced'],
+  },
+  {
+    id: 'opp-sih',
+    title: 'Smart India Hackathon / National Student Innovation',
+    organization: 'Ministry of Education Innovation Cell',
+    category: 'Hackathon',
+    verification: 'verified',
+    verificationNote: 'Verified Official Program · Annual national engineering student hackathon',
+    deadlineLabel: 'Annual Fall Cycle',
+    eligibility: 'Undergraduate engineering & technology students',
+    description:
+      'Team-based national innovation challenge solving real-world civic, healthcare, sustainability, and software engineering problem statements.',
+    url: 'https://www.sih.gov.in/',
+    tags: ['Teamwork', 'Prototype', 'Engineering'],
+  },
+  {
+    id: 'opp-linux-lfx',
+    title: 'LFX Mentorship & Linux Foundation Scholarships',
+    organization: 'The Linux Foundation',
+    category: 'Scholarship',
+    verification: 'verified',
+    verificationNote: 'Verified Official Program · Mentorship & training scholarships at lfx.linuxfoundation.org',
+    deadlineLabel: 'Spring / Summer / Fall',
+    eligibility: 'Students & aspiring cloud/systems engineers',
+    description:
+      'Structured mentorship terms and training scholarships for students contributing to cloud-native and Linux open-source projects.',
+    url: 'https://lfx.linuxfoundation.org/tools/mentorship',
+    tags: ['Systems', 'Cloud Native', 'Mentorship'],
+  },
+  {
+    id: 'opp-sample-freshman-intern',
+    title: 'First-Year Engineering Summer Discovery Fellowship',
+    organization: 'TechStart Campus Network (Sample)',
+    category: 'Internship',
+    verification: 'sample',
+    verificationNote: 'Sample Entry · Illustrative placeholder showing how to track early-year internship programs',
+    deadlineLabel: 'Sample · Feb 15 Window',
+    eligibility: '1st & 2nd year CS / ECE / IT undergraduates',
+    description:
+      'Illustrative 8-week summer engineering discovery track focused on Git workflows, REST APIs, and mentored team sprints. Replace with your campus career portal listing.',
+    tags: ['1st-Year Friendly', 'Sample Template', 'SWE'],
+  },
+  {
+    id: 'opp-sample-campus-hack',
+    title: 'Freshers Build-A-Thon 24h Sprint',
+    organization: 'College ACM / IEEE Chapter (Sample)',
+    category: 'Hackathon',
+    verification: 'sample',
+    verificationNote: 'Sample Entry · Illustrative template for tracking your college club hackathons',
+    deadlineLabel: 'Sample · Next Semester',
+    eligibility: 'First-year engineering students (teams of 2-4)',
+    description:
+      'Example local campus hackathon entry. Use this template to track your own university club competitions and submission deadlines.',
+    tags: ['Campus', 'Beginner', 'Sample Template'],
+  },
+  {
+    id: 'opp-sample-merit-grant',
+    title: 'Undergraduate STEM Builder Micro-Grant',
+    organization: 'Regional Engineering Foundation (Sample)',
+    category: 'Scholarship',
+    verification: 'sample',
+    verificationNote: 'Sample Entry · Illustrative scholarship entry for tracking hardware/cloud stipends',
+    deadlineLabel: 'Sample · April 30 Window',
+    eligibility: 'Undergraduate STEM students building public projects',
+    description:
+      'Sample scholarship record representing regional student builder stipends for project hosting, conference travel, or lab kits.',
+    tags: ['Stipend', 'STEM', 'Sample Template'],
+  },
+];
