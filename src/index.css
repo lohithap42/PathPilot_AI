@@ -6,11 +6,73 @@
     --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Day Mode Palette (High contrast light slate & violet academic theme) */
+    --pp-bg-canvas: #f4f7fc;
+    --pp-bg-sidebar: #ffffff;
+    --pp-bg-sidebar-footer: #f8fafc;
+    --pp-bg-surface: #ffffff;
+    --pp-bg-surface-hover: #f8fafc;
+    --pp-bg-surface-active: #eef2ff;
+    --pp-bg-inset: #f1f5f9;
+    --pp-bg-header: rgba(255, 255, 255, 0.88);
+    --pp-bg-control: #f1f5f9;
+    --pp-bg-control-hover: #e2e8f0;
+    --pp-border: #e2e8f0;
+    --pp-border-strong: #cbd5e1;
+    --pp-text-primary: #0f172a;
+    --pp-text-secondary: #334155;
+    --pp-text-muted: #64748b;
+    --pp-track: #e2e8f0;
+    --pp-hero-bg: linear-gradient(135deg, #eef2ff 0%, #ffffff 55%, #f5f3ff 100%);
+    --pp-focus-ring: #7c3aed;
+    --pp-scrollbar-track: #f4f7fc;
+    --pp-scrollbar-thumb: rgba(109, 40, 217, 0.25);
+    --pp-scrollbar-thumb-hover: rgba(109, 40, 217, 0.45);
+    --pp-overlay: rgba(15, 23, 42, 0.55);
+  }
+
+  .dark {
+    /* Night Mode Palette (Original deep navy & violet constellation theme) */
+    --pp-bg-canvas: #080d1a;
+    --pp-bg-sidebar: #0b1120;
+    --pp-bg-sidebar-footer: rgba(13, 21, 41, 0.6);
+    --pp-bg-surface: #11182c;
+    --pp-bg-surface-hover: #151d38;
+    --pp-bg-surface-active: #151d38;
+    --pp-bg-inset: #0b1120;
+    --pp-bg-header: rgba(8, 13, 26, 0.85);
+    --pp-bg-control: rgba(30, 41, 59, 0.85);
+    --pp-bg-control-hover: #334155;
+    --pp-border: rgba(30, 41, 59, 0.9);
+    --pp-border-strong: rgba(51, 65, 85, 0.85);
+    --pp-text-primary: #f8fafc;
+    --pp-text-secondary: #cbd5e1;
+    --pp-text-muted: #94a3b8;
+    --pp-track: rgba(148, 163, 184, 0.16);
+    --pp-hero-bg: linear-gradient(135deg, #131c35 0%, #11182c 55%, #1a1436 100%);
+    --pp-focus-ring: #a78bfa;
+    --pp-scrollbar-track: #080d1a;
+    --pp-scrollbar-thumb: rgba(139, 92, 246, 0.28);
+    --pp-scrollbar-thumb-hover: rgba(139, 92, 246, 0.48);
+    --pp-overlay: rgba(2, 6, 23, 0.8);
   }
 
   html {
     font-family: var(--font-body);
+    color-scheme: light;
+    background-color: var(--pp-bg-canvas);
+    color: var(--pp-text-primary);
+  }
+
+  html.dark {
     color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--pp-bg-canvas);
+    color: var(--pp-text-primary);
+    transition: background-color 150ms ease, color 150ms ease;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -21,25 +83,124 @@
   .font-mono, .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  :where(
+      button,
+      a[href],
+      input,
+      select,
+      textarea,
+      [tabindex]:not([tabindex='-1'])
+    ):focus-visible {
+    outline: 2px solid var(--pp-focus-ring);
+    outline-offset: 2px;
+  }
 }
 
-/* Subtle custom scrollbar for dark navy surfaces */
+@layer components {
+  .pp-surface {
+    background-color: var(--pp-bg-surface);
+    border-color: var(--pp-border);
+  }
+
+  .pp-surface-active {
+    background-color: var(--pp-bg-surface-active);
+  }
+
+  .pp-surface-inset {
+    background-color: var(--pp-bg-inset);
+    border-color: var(--pp-border-strong);
+  }
+
+  .pp-hero {
+    background: var(--pp-hero-bg);
+    border-color: var(--pp-border);
+  }
+
+  .pp-header {
+    background-color: var(--pp-bg-header);
+    border-color: var(--pp-border);
+  }
+
+  .pp-sidebar {
+    background-color: var(--pp-bg-sidebar);
+    border-color: var(--pp-border);
+  }
+
+  .pp-sidebar-footer {
+    background-color: var(--pp-bg-sidebar-footer);
+    border-color: var(--pp-border);
+  }
+
+  .pp-input {
+    background-color: var(--pp-bg-inset);
+    border-color: var(--pp-border-strong);
+    color: var(--pp-text-primary);
+  }
+
+  .pp-input::placeholder {
+    color: var(--pp-text-muted);
+  }
+
+  .pp-btn-secondary {
+    background-color: var(--pp-bg-control);
+    border-color: var(--pp-border-strong);
+    color: var(--pp-text-primary);
+  }
+
+  .pp-btn-secondary:hover {
+    background-color: var(--pp-bg-control-hover);
+  }
+
+  .pp-divider {
+    border-color: var(--pp-border);
+  }
+
+  .pp-text-primary {
+    color: var(--pp-text-primary);
+  }
+
+  .pp-text-secondary {
+    color: var(--pp-text-secondary);
+  }
+
+  .pp-text-muted {
+    color: var(--pp-text-muted);
+  }
+}
+
+/* Custom scrollbar mapped to active Day/Night CSS variables */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080d1a;
+  background: var(--pp-scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.28);
+  background: var(--pp-scrollbar-thumb);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.48);
+  background: var(--pp-scrollbar-thumb-hover);
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: view-enter 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -47,5 +208,6 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

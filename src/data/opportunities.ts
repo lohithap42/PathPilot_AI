@@ -6,6 +6,7 @@ export const SAMPLE_FIRST_YEAR_PROFILE: StudentProfile = {
   degree: 'B.Tech',
   branch: 'Computer Science & Engineering',
   year: '1st Year',
+  semester: 'Semester 2',
   interests: ['Web Development', 'Applied AI', 'Developer Tools'],
   skills: ['C Programming', 'Python', 'HTML', 'CSS', 'Git'],
   careerGoal: 'Land a sophomore software engineering internship and build practical AI-powered web projects',
@@ -50,6 +51,9 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
       'Global mentorship program connecting college students with open-source organizations for a 12-week coding project.',
     url: 'https://summerofcode.withgoogle.com/',
     tags: ['Open Source', 'Mentorship', 'Global'],
+    requiredSkills: ['Git', 'Python', 'JavaScript'],
+    eligibleYears: ['1st Year', '2nd Year', '3rd Year', '4th Year / Final Year'],
+    eligibleLevels: ['Undergraduate (Bachelor)', 'Diploma / Associate', 'Postgraduate (Master)'],
   },
   {
     id: 'opp-mlh',
@@ -64,6 +68,14 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
       'Beginner-friendly week-long hacking events and weekend hackathons with workshops, team matching, and project showcases.',
     url: 'https://mlh.io/seasons/2026/events',
     tags: ['Beginner Friendly', 'Global', 'Workshops'],
+    requiredSkills: ['Git', 'HTML', 'CSS'],
+    eligibleYears: ['Incoming Freshman', '1st Year', '2nd Year', '3rd Year', '4th Year / Final Year'],
+    eligibleLevels: [
+      'High School / Pre-University',
+      'Diploma / Associate',
+      'Undergraduate (Bachelor)',
+      'Postgraduate (Master)',
+    ],
   },
   {
     id: 'opp-github-pack',
@@ -78,6 +90,14 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
       'Free access to developer tools, cloud hosting credits, domain names, and learning platforms for building real projects.',
     url: 'https://education.github.com/pack',
     tags: ['Cloud Credits', 'Dev Tools', 'Free'],
+    requiredSkills: ['Git'],
+    eligibleYears: ['Incoming Freshman', '1st Year', '2nd Year', '3rd Year', '4th Year / Final Year'],
+    eligibleLevels: [
+      'High School / Pre-University',
+      'Diploma / Associate',
+      'Undergraduate (Bachelor)',
+      'Postgraduate (Master)',
+    ],
   },
   {
     id: 'opp-aws-ccp',
@@ -92,6 +112,9 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
       'Foundational cloud computing curriculum covering compute, storage, networking, and security for entry-level engineering roles.',
     url: 'https://aws.amazon.com/education/awseducate/',
     tags: ['Cloud', 'Foundations', 'Self-Paced'],
+    requiredSkills: ['Linux', 'Cloud Computing', 'Networking'],
+    eligibleYears: ['1st Year', '2nd Year', '3rd Year', '4th Year / Final Year'],
+    eligibleLevels: ['Diploma / Associate', 'Undergraduate (Bachelor)', 'Postgraduate (Master)'],
   },
   {
     id: 'opp-sih',
@@ -106,6 +129,9 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
       'Team-based national innovation challenge solving real-world civic, healthcare, sustainability, and software engineering problem statements.',
     url: 'https://www.sih.gov.in/',
     tags: ['Teamwork', 'Prototype', 'Engineering'],
+    requiredSkills: ['Python', 'Git', 'REST APIs'],
+    eligibleYears: ['1st Year', '2nd Year', '3rd Year', '4th Year / Final Year'],
+    eligibleLevels: ['Diploma / Associate', 'Undergraduate (Bachelor)', 'Postgraduate (Master)'],
   },
   {
     id: 'opp-linux-lfx',
@@ -120,6 +146,9 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
       'Structured mentorship terms and training scholarships for students contributing to cloud-native and Linux open-source projects.',
     url: 'https://lfx.linuxfoundation.org/tools/mentorship',
     tags: ['Systems', 'Cloud Native', 'Mentorship'],
+    requiredSkills: ['Git', 'Linux', 'Docker'],
+    eligibleYears: ['2nd Year', '3rd Year', '4th Year / Final Year'],
+    eligibleLevels: ['Undergraduate (Bachelor)', 'Postgraduate (Master)'],
   },
   {
     id: 'opp-sample-freshman-intern',
@@ -133,6 +162,10 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
     description:
       'Illustrative 8-week summer engineering discovery track focused on Git workflows, REST APIs, and mentored team sprints. Replace with your campus career portal listing.',
     tags: ['1st-Year Friendly', 'Sample Template', 'SWE'],
+    requiredSkills: ['Python', 'Git', 'REST APIs'],
+    eligibleYears: ['1st Year', '2nd Year'],
+    eligibleLevels: ['Undergraduate (Bachelor)'],
+    preferredBranches: ['Computer Science', 'ECE', 'IT', 'Software', 'Data Science'],
   },
   {
     id: 'opp-sample-campus-hack',
@@ -146,6 +179,9 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
     description:
       'Example local campus hackathon entry. Use this template to track your own university club competitions and submission deadlines.',
     tags: ['Campus', 'Beginner', 'Sample Template'],
+    requiredSkills: ['HTML', 'CSS', 'Git'],
+    eligibleYears: ['Incoming Freshman', '1st Year'],
+    eligibleLevels: ['Undergraduate (Bachelor)', 'Diploma / Associate'],
   },
   {
     id: 'opp-sample-merit-grant',
@@ -159,5 +195,8 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
     description:
       'Sample scholarship record representing regional student builder stipends for project hosting, conference travel, or lab kits.',
     tags: ['Stipend', 'STEM', 'Sample Template'],
+    requiredSkills: ['Git', 'Python'],
+    eligibleYears: ['1st Year', '2nd Year', '3rd Year', '4th Year / Final Year'],
+    eligibleLevels: ['Undergraduate (Bachelor)'],
   },
 ];

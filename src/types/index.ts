@@ -1,3 +1,12 @@
+export type ThemeMode = 'light' | 'dark';
+
+export interface AuthUser {
+  id: string;
+  fullName: string;
+  email: string;
+  createdAt: string;
+}
+
 export type AppView =
   | 'dashboard'
   | 'careers'
@@ -19,6 +28,7 @@ export interface StudentProfile {
   degree: string;
   branch: string;
   year: string;
+  semester?: string;
   interests: string[];
   skills: string[];
   careerGoal: string;
@@ -42,6 +52,34 @@ export interface SkillGapResult {
   missingSkills: string[];
   readinessPercent: number;
   totalRequired: number;
+}
+
+export interface SkillEvidenceItem {
+  skill: string;
+  evidenceType: 'demonstrated' | 'studied';
+  projectTitles: string[];
+}
+
+export interface MissingSkillGuidance {
+  skill: string;
+  actionTip: string;
+  sourceHint: string;
+}
+
+export interface CareerReadinessEvidence {
+  studiedSkills: string[];
+  demonstratedSkills: string[];
+  skillEvidence: SkillEvidenceItem[];
+  missingSkills: string[];
+  missingSkillGuidance: MissingSkillGuidance[];
+  totalRequired: number;
+  studiedCount: number;
+  demonstratedCount: number;
+  missingCount: number;
+  skillCoveragePercent: number;
+  evidenceVerifiedPercent: number;
+  transparentScorePercent: number;
+  formulaSummary: string;
 }
 
 export interface DailyTask {
@@ -81,6 +119,21 @@ export interface CareerProject {
   whyItMatters: string;
 }
 
+export interface ProjectEvidence {
+  repoUrl?: string;
+  demoUrl?: string;
+  notes: string;
+  updatedAt: string;
+}
+
+export interface PortfolioProjectDescription {
+  headline: string;
+  summaryParagraph: string;
+  resumeBullets: string[];
+  matchedCareerSkills: string[];
+  markdownBlock: string;
+}
+
 export type OpportunityCategory =
   | 'Hackathon'
   | 'Internship'
@@ -89,6 +142,7 @@ export type OpportunityCategory =
 
 export type OpportunityVerification = 'verified' | 'sample';
 export type OpportunityTrackingStatus = 'none' | 'saved' | 'applied' | 'completed';
+export type OpportunityMatchStatus = 'eligible' | 'partial' | 'check_requirements';
 
 export interface Opportunity {
   id: string;
@@ -103,6 +157,22 @@ export interface Opportunity {
   url?: string;
   tags: string[];
   isCustom?: boolean;
+  requiredSkills?: string[];
+  eligibleYears?: string[];
+  eligibleLevels?: EducationLevel[];
+  preferredBranches?: string[];
+}
+
+export interface OpportunityMatchResult {
+  status: OpportunityMatchStatus;
+  statusLabel: string;
+  matchPercent: number;
+  matchedSkills: string[];
+  demonstratedMatchedSkills: string[];
+  missingSkills: string[];
+  academicEligible: boolean;
+  qualificationNotes: string;
+  missingRequirements: string[];
 }
 
 export interface WeeklyGoal {
@@ -111,6 +181,25 @@ export interface WeeklyGoal {
   targetHours: number;
   completed: boolean;
   createdAt: string;
+  semesterContext?: string;
+}
+
+export interface AcademicTimelineContext {
+  semesterLabel: string;
+  semesterNumber: number;
+  phaseTitle: string;
+  academicFocus: string;
+  recommendedWeeklyHours: number;
+}
+
+export interface PersonalizedNextAction {
+  id: string;
+  priorityTag: string;
+  title: string;
+  description: string;
+  rationale: string;
+  targetView: AppView;
+  ctaLabel: string;
 }
 
 export interface ChatMessage {
@@ -129,6 +218,7 @@ export interface PathPilotState {
   projects: CareerProject[];
   projectsCareerTitle: string | null;
   projectStatuses: Record<string, ProjectStatus>;
+  projectEvidence: Record<string, ProjectEvidence>;
   weeklyGoals: WeeklyGoal[];
   opportunityStatuses: Record<string, OpportunityTrackingStatus>;
   customOpportunities: Opportunity[];
