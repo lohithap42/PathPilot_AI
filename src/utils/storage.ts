@@ -1,4 +1,3 @@
-import { INITIAL_WEEKLY_GOALS, SAMPLE_FIRST_YEAR_PROFILE } from '../data/opportunities';
 import type {
   ChatMessage,
   Opportunity,
@@ -21,7 +20,35 @@ import {
   normalizeLearningRoadmap,
   sanitizeSafeExternalUrl,
 } from './careerLogic';
+export const SAMPLE_FIRST_YEAR_PROFILE: StudentProfile = {
+  name: 'Aarav Sharma',
+  educationLevel: 'Undergraduate (Bachelor)',
+  degree: 'B.Tech',
+  branch: 'Computer Science & Engineering',
+  year: '1st Year',
+  semester: 'Semester 2',
+  careerGoal: 'Full-Stack Software Engineer',
+  interests: ['Web Development', 'Cloud Computing', 'Open Source'],
+  skills: ['Python', 'HTML', 'CSS', 'Git'],
+  updatedAt: new Date().toISOString(),
+};
 
+export const INITIAL_WEEKLY_GOALS: WeeklyGoal[] = [
+  {
+    id: 'goal-seed-1',
+    title: 'Complete 2 core DSA practice problems',
+    targetHours: 3,
+    completed: false,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: 'goal-seed-2',
+    title: 'Build and push 1 small feature to GitHub',
+    targetHours: 4,
+    completed: false,
+    createdAt: new Date().toISOString(),
+  },
+];
 export const STORAGE_KEY = 'pathpilot_state_v1';
 export const USER_STATE_KEY_PREFIX = 'pathpilot_state_v2:';
 export const ACTIVE_THEME_KEY = 'pathpilot_active_theme_v1';
