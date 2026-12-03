@@ -19,7 +19,8 @@ import {
   normalizeCareerProjects,
   normalizeLearningRoadmap,
   sanitizeSafeExternalUrl,
-} from './careerLogic';
+} from './careerLogic.ts';
+
 export const SAMPLE_FIRST_YEAR_PROFILE: StudentProfile = {
   name: 'Aarav Sharma',
   educationLevel: 'Undergraduate (Bachelor)',
@@ -49,6 +50,7 @@ export const INITIAL_WEEKLY_GOALS: WeeklyGoal[] = [
     createdAt: new Date().toISOString(),
   },
 ];
+
 export const STORAGE_KEY = 'pathpilot_state_v1';
 export const USER_STATE_KEY_PREFIX = 'pathpilot_state_v2:';
 export const ACTIVE_THEME_KEY = 'pathpilot_active_theme_v1';
